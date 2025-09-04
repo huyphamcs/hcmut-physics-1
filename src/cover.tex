@@ -1,0 +1,67 @@
+
+\documentclass{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{vietnam}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{xcolor}
+\usepackage{float}
+
+% Page setup
+\geometry{a4paper, margin=2cm}
+
+\begin{document}
+
+\begin{titlepage}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw [line width=3pt]
+        ($ (current page.north west) + (3cm,-2cm) $)
+        rectangle
+        ($ (current page.south east) + (-1.5cm,2cm) $);
+        \draw [line width=1pt]
+        ($ (current page.north west) + (2.9cm,-1.9cm) $)
+        rectangle
+        ($ (current page.south east) + (-1.4cm,1.9cm) $);
+    \end{tikzpicture}
+
+    \begin{center}
+        \textbf{\fontsize{16pt}{0} \selectfont  ĐẠI HỌC QUỐC GIA TP. HCM\\
+        TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+        \vspace{-1cm}
+        
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\textwidth]{../assets/images/logobk.png}
+        \end{figure}
+        \textcolor{black}{\textit{\textbf{\fontsize{18pt}{0} \selectfont BÁO CÁO BÀI TẬP LỚN MÔN VẬT LÝ 1\\ĐỀ TÀI 9
+        }}}
+        
+        \textbf{\fontsize{20pt}{0} \selectfont XÁC ĐỊNH TỪ TRƯỜNG CỦA MỘT DÒNG ĐIỆN TRÒN BẰNG ĐỊNH LUẬT BIOT-SAVART}
+        
+        \vspace{2cm}
+
+        \begin{tabular}{|l|p{6cm}|l|}
+            \hline
+            \textbf{Số thứ tự}&\textbf{Họ và tên} & \textbf{Mã số sinh viên}\\\hline
+            1&Nguyễn Trần Trung Kiên&2411759\\\hline
+            2&Huỳnh Hoàng Anh&2410078\\\hline
+            3&Trịnh Quốc An&2410046\\\hline
+            4&Nguyễn Đức Anh&2410112\\\hline
+            5&Phạm Quốc Huy&2411261\\\hline
+            
+        \end{tabular}
+
+        \vspace{3cm}
+        \textbf{\\Tháng 12/2024}
+    \end{center}
+\end{titlepage}
+
+\section{Yêu cầu đề bài}
+
+\end{document}

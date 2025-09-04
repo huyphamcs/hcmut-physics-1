@@ -1,0 +1,272 @@
+\documentclass{report}
+\usepackage[utf8]{vietnam}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage[a4paper, top=2cm, left=3cm, bottom=2cm, right=1.5cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage[fontsize = 14pt]{scrextend}    
+\renewcommand{\baselinestretch}{1.25} 
+\usepackage{titlesec}
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+\date{11/2024}
+\usepackage{indentfirst}
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0.51cm}
+
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\Roman{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+\usepackage{bm}
+\usepackage[nonumberlist]{glossaries}
+\renewcommand*{\labelitemi}{$-$}
+\renewcommand*{\labelitemii}{$\bullet$}
+\renewcommand*{\labelitemiii}{$\circ$}
+\usepackage{enumitem}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titleformat*{\section}{\fontsize{14pt}{0pt} \selectfont \bfseries}
+\titlespacing*{\subsection}{0pt}{6pt}{6pt}
+\titleformat*{\subsection}{\fontsize{14pt}{0pt} \selectfont \bfseries}
+\titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
+\titleformat*{\subsubsection}{\fontsize{14pt}{0pt} \selectfont}
+\usetikzlibrary{karnaugh}
+\newcommand{\insertimage}[3]{
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{#1}
+        \caption{#3}
+        \label{fig:#1}
+    \end{figure}
+}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{main.bib}
+\usepackage{xcolor} % Thêm gói màu để làm nổi bật
+\usepackage{minted}
+\usepackage{longtable}
+\usepackage{float}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\begin{document}
+
+\section{Giới thiệu về Matlab}
+
+\subsection{Matlab là gì?}
+Matlab (Matrix Laboratory) là một môi trường tính toán số và ngôn ngữ lập trình được sử dụng rộng rãi trong các lĩnh vực kỹ thuật, khoa học và kinh tế. Matlab nổi bật nhờ vào khả năng xử lý các phép toán ma trận, vẽ đồ thị, triển khai các thuật toán, và phát triển các ứng dụng.
+Matlab được phát triển bởi MathWorks và thường được sử dụng cho:
+\begin{itemize}
+    \item Phân tích và xử lí dữ liệu.
+    \item Tính toán và mô phỏng.
+    \item Lập trình và phát triển ứng dụng.
+    \item Mô hình hóa các hệ thống động lực học.
+\end{itemize}
+\subsection{Các lệnh cơ bản trong Matlab}
+\begin{longtable}{|p{0.2\textwidth}|p{0.7\textwidth}|}
+\hline
+\textbf{Lệnh Matlab} & \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Lệnh Matlab} & \textbf{Chức năng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\(\text{\mintinline{matlab}{clc}}\) & Xóa màn hình Command Window, giúp dễ theo dõi kết quả mới \\
+\hline
+\(\text{\mintinline{matlab}{close all}}\) & Đóng tất cả các cửa sổ đồ họa đang mở \\
+\hline
+\(\text{\mintinline{matlab}{clear all}}\) & Xóa tất cả biến khỏi Workspace để giải phóng bộ nhớ \\
+\hline
+\(\text{\mintinline{matlab}{input()}}\) & Lấy dữ liệu đầu vào từ người dùng qua Command Window \\
+\hline
+\(\text{\mintinline{matlab}{linspace()}}\) & Tạo một dãy số đều nhau giữa hai giá trị, thường dùng để tạo lưới tọa độ hoặc dữ liệu mẫu \\
+\hline
+\(\text{\mintinline{matlab}{zeros()}}\) & Tạo một mảng hoặc ma trận chứa toàn các giá trị bằng 0 \\
+\hline
+\(\text{\mintinline{matlab}{for  end}}\) & Vòng lặp `for` dùng để lặp qua một đoạn mã nhất định số lần cụ thể \\
+\hline
+\(\text{\mintinline{matlab}{disp()}}\) & Hiển thị thông báo hoặc kết quả lên Command Window \\
+\hline
+\(\text{\mintinline{matlab}{sqrt()}}\) & Tính căn bậc hai của các phần tử trong một mảng hoặc số \\
+\hline
+\(\text{\mintinline{matlab}{sum()}}\) & Tính tổng các phần tử trong một mảng \\
+\hline
+\(\text{\mintinline{matlab}{figure()}}\) & Tạo một cửa sổ đồ họa mới để vẽ biểu đồ hoặc đồ thị \\
+\hline
+\(\text{\mintinline{matlab}{quiver3()}}\) & Vẽ mũi tên 3D đại diện cho vector tại các điểm trong không gian \\
+\hline
+\(\text{\mintinline{matlab}{line()}}\) & Vẽ một đường thẳng trong không gian 2D hoặc 3D \\
+\hline
+\(\text{\mintinline{matlab}{axis()}}\) & Đặt giới hạn của trục tọa độ cho biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{xlabel()}}\) & Đặt nhãn cho trục $x$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{ylabel()}}\) & Đặt nhãn cho trục $y$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{zlabel()}}\) & Đặt nhãn cho trục $z$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{title()}}\) & Đặt tiêu đề cho biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{hold on}}\) & Giữ lại nội dung hiện tại trên đồ thị để có thể vẽ thêm các phần tử khác lên cùng đồ thị \\
+\hline
+\(\text{\mintinline{matlab}{plot()}}\) & Vẽ đồ thị 2D đơn giản \\
+\hline
+\(\text{\mintinline{matlab}{set()}}\) & Đặt các thuộc tính của đối tượng đồ họa, ví dụ như màu sắc hoặc kích thước \\
+\hline
+\caption{Các lệnh Matlab cần dùng}
+\end{longtable}
+\subsection{Kết luận về Matlab}
+Matlab là một công cụ mạnh mẽ hỗ trợ hiệu quả cho việc phân tích dữ liệu và mô phỏng các mô hình phức tạp. Các câu lệnh trên chỉ là một phần nhỏ trong vô số các chức năng mà Matlab cung cấp.
+
+\section{Xây dựng đoạn code Matlab}
+\subsection{Chương trình Matlab}
+\noindent
+\begin{minted}[fontsize=\small, bgcolor=gray!10, linenos, breaklines, breakanywhere]{matlab}
+clc;
+close all;
+clear all;
+
+% Nhập bán kính r và cường độ dòng điện
+r = input('Nhập bán kính vòng dây (m): '); 
+I = input('Nhập cường độ dòng điện (A): ');
+N = 100; % Số điểm trên vòng dây
+
+mu0 = 4 * pi * 1e-7;  % Hằng số từ trường trong chân không
+
+% Tạo tọa độ vòng dây tròn nằm trên mặt phẳng xy
+theta = linspace(0, 2*pi, N);
+Xw = r * cos(theta);  % Tọa độ x của vòng dây
+Yw = r * sin(theta);  % Tọa độ y của vòng dây
+Zw = zeros(size(Xw)); % Tọa độ z của vòng dây (vòng dây nằm trên mặt phẳng xy)
+
+% Tạo lưới tọa độ cho các điểm trong không gian xung quanh vòng dây
+[x, y, z] = meshgrid(linspace(-2*r, 2*r, 20), linspace(-2*r, 2*r, 20), linspace(-2*r, 2*r, 20));
+
+% Khởi tạo các thành phần từ trường Bx, By, Bz
+Bx = zeros(size(x));
+By = zeros(size(y));
+Bz = zeros(size(z));
+
+% Tính từ trường tại từng điểm theo định lý Biot-Savart
+for i = 1:N-1
+    % Xác định phần tử dòng điện dl và vị trí trung điểm của đoạn dl
+    dlx = Xw(i+1) - Xw(i);
+    dly = Yw(i+1) - Yw(i);
+    dlz = Zw(i+1) - Zw(i);
+    midX = (Xw(i+1) + Xw(i)) / 2;
+    midY = (Yw(i+1) + Yw(i)) / 2;
+    midZ = (Zw(i+1) + Zw(i)) / 2;
+    
+    % Tính vector khoảng cách R từ trung điểm dl đến các điểm trong không gian
+    Rx = x - midX;
+    Ry = y - midY;
+    Rz = z - midZ;
+    R = sqrt(Rx.^2 + Ry.^2 + Rz.^2);
+    
+    % Tránh chia cho 0 (các điểm quá gần vòng dây)
+    R(R == 0) = 1e-12;
+    
+    % Tích chéo giữa dl và R
+    dBx = (I * mu0 / (4 * pi)) * (dly .* Rz - dlz .* Ry) ./ (R.^3);
+    dBy = (I * mu0 / (4 * pi)) * (dlz .* Rx - dlx .* Rz) ./ (R.^3);
+    dBz = (I * mu0 / (4 * pi)) * (dlx .* Ry - dly .* Rx) ./ (R.^3);
+    
+    % Cộng dồn từ trường từ từng phần tử dl
+    Bx = Bx + dBx;
+    By = By + dBy;
+    Bz = Bz + dBz;
+end
+
+% Vẽ đồ thị 3D toàn cảnh vòng dây và từ trường
+figure(1);
+plot3(Xw, Yw, Zw, 'r', 'LineWidth', 2);
+hold on;
+quiver3(x, y, z, Bx, By, Bz, 1, 'Color', [0.5, 0.5, 0.5]); % Vector màu xám nhạt
+axis equal;
+xlabel('Trục x');
+ylabel('Trục y');
+zlabel('Trục z');
+title('Từ trường B của vòng dây theo định lý Biot-Savart');
+set(gcf, 'color', 'white');
+
+% Chỉnh sửa góc nhìn để dễ quan sát
+view(30, 30);
+
+% Vẽ mặt phẳng xy
+figure(2);
+idz = ceil(size(z, 3) / 2); % Chỉ số ở giữa cho z = 0
+quiver(x(:, :, idz), y(:, :, idz), Bx(:, :, idz), By(:, :, idz), 1, 'Color', [0.5, 0.5, 0.5]); % Vector màu xám nhạt
+hold on;
+plot(Xw, Yw, 'r', 'LineWidth', 1.5); % Vòng dây màu đỏ
+axis equal;
+xlabel('Trục x');
+ylabel('Trục y');
+title('Từ trường B trong mặt phẳng xy');
+set(gcf, 'color', 'white');
+\end{minted}
+\subsection{Giải thích thuật toán}
+\subsubsection{Khởi tạo và nhập dữ liệu}
+\begin{itemize}
+    \item $\text{\mintinline{matlab}{r}}$ (đơn vị: m) và $\text{\mintinline{matlab}{I}}$ (đơn vị: A) lần lượt là bán kính vòng dây và cường độ dòng điện đi qua vòng dây.
+    \item $\text{\mintinline{matlab}{N}}$ (đơn vị: đoạn) là số đoạn dây được chia nhỏ để áp dụng định luật Bio-Savart.
+    \item $\text{\mintinline{matlab}{mu0}}$ là hằng số từ thẩm trong chân không ($\mu_0=1.26\times10^{-6}$).
+\end{itemize}
+\subsubsection{Thiết lập lưới tọa độ}
+\begin{itemize}
+    \item Kích thước lưới tọa độ được thiết lập là \(\text{\mintinline{matlab}{11 x 11 x 11}}\) với \(\text{\mintinline{matlab}{Nx = 11}}\) là kích thước trục hoành (trục $Ox$), \(\text{\mintinline{matlab}{Ny = 11}}\) là kích thước trục tung (trục $Oy$), \(\text{\mintinline{matlab}{Nz = 11}}\) là kích thước trục cao (trục $Oz$).
+    \item Thiết lập tọa độ cho tâm vòng dây có dạng $(x_w, y_w, z_w)$ lần lượt là các tham số \(\text{\mintinline{matlab}{Xw}}\), \(\text{\mintinline{matlab}{Yw}}\), \(\text{\mintinline{matlab}{Zw}}\).
+    \item Thiết lập lưới điểm \(\text{\mintinline{matlab}{X}}\), \(\text{\mintinline{matlab}{Y}}\), \(\text{\mintinline{matlab}{Z}}\) trong không gian để tính toán từ trường tại mỗi điểm.
+\end{itemize}
+\subsubsection{Tính toán từ trường theo định luật Bio-Savart}
+Đối với mỗi điểm có tọa độ $(a,b,c)$ trong lưới tọa độ 3 chiều, ta thực hiện:
+\begin{itemize}
+    \item Vị trí các điểm trong lưới: Tạo tọa độ trung điểm của các đoạn nhỏ của vòng dây.
+    \item Độ dời vi phân: \(\text{\mintinline{matlab}{dlx}}\), \(\text{\mintinline{matlab}{dly}}\), \(\text{\mintinline{matlab}{dlz}}\) là độ dời nhỏ giữa các đoạn nhỏ trên vòng dây.
+    \item Tính tích chéo: Tính thành phần tích chéo của $d\Vec{l}$ và $\Vec{R}$ để tính từ trường tại mỗi điểm.
+    \item Khoảng cách $R$: Tính khoảng cách từ các đoạn nhỏ của vòng dây đến điểm cần tính.
+    \item Các thành phần từ trường: Sử dụng công thức theo định luật Bio-Savart để tính các thành phần từ trường $\text{\mintinline{matlab}{Bx}}$, $\text{\mintinline{matlab}{By}}$, $\text{\mintinline{matlab}{Bz}}$ tại mỗi điểm.
+\end{itemize}
+\subsubsection{Tổng hợp từ trường}
+Tính tổng các thành phần từ trường tại mỗi điểm bằng cách cộng tất cả các giá trị $\text{\mintinline{matlab}{Bx}}$, $\text{\mintinline{matlab}{By}}$, $\text{\mintinline{matlab}{Bz}}$ lại để nhận được từ trường tổng hợp $\text{\mintinline{matlab}{BX}}$, $\text{\mintinline{matlab}{BY}}$, $\text{\mintinline{matlab}{BZ}}$.
+
+\subsection{Chạy chương trình Matlab}
+Ta tiến hành truyền truy vấn cho chương trình:
+\begin{minted}[fontsize=\small, bgcolor=gray!10, linenos]{text}
+Nhập bán kính vòng dây (m): 1
+Nhập cường độ dòng điện (A): 10
+\end{minted}
+
+Chương trình sẽ vẽ ra hai đồ thị, một đồ thị thể hiện từ trường trong không gian do vòng dây sinh ra, một đồ thị thể hiện từ trường trong mặt phảng $Oxy$.
+\insertimage{graph_3D}{0.7}{Từ trường của vòng dây trong không gian $Oxyz$}
+\insertimage{graph_2D}{0.7}{Từ trường của vòng dây trong mặt phẳng $Oxy$}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

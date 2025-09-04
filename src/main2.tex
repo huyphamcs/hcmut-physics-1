@@ -1,0 +1,575 @@
+% Cấu hình cơ bản
+\documentclass{report}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, inner=3cm, outer=2cm, twoside]{geometry}
+\usepackage[fontsize=14pt]{scrextend}
+
+
+
+% Hỗ trợ tiếng Việt
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{vietnam}
+\usepackage{vietnam}
+
+\usepackage{fix-cm}
+\usepackage{lmodern}
+\usepackage{anyfontsize}
+
+\setlength{\headheight}{22pt}
+
+% Font và định dạng văn bản
+
+\usepackage{amsmath, amsfonts, amssymb, amsthm, amsxtra, amscd}
+\usepackage{indentfirst}
+\renewcommand{\baselinestretch}{1.25}
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0.51cm}
+\usepackage{setspace}
+
+% Gói hỗ trợ hình ảnh và vẽ
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+
+% Gói định dạng mục lục và tiêu đề
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{titlesec}
+
+% Gói hỗ trợ toán học và tham chiếu
+\usepackage{bm}
+\usepackage[nonumberlist]{glossaries}
+
+% Gói bổ sung
+\usepackage{xcolor}
+
+\usepackage{longtable}
+
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{hyperref} % Nên đặt cuối cùng
+
+\usepackage{fancyhdr}
+
+
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{../assets/bibliography/main.bib}
+
+
+% Thư viện code matllab
+\usepackage[outputdir=../build]{minted}
+
+% Các lệnh tùy chỉnh
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+\newcommand{\insertimage}[3]{
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{../assets/images/#1}
+        \caption{\centering #3}
+        \label{fig:#1}
+    \end{figure}
+}
+
+% Định dạng bullets
+\renewcommand*{\labelitemi}{\textendash}
+
+% Định dạng chương và mục
+\setcounter{secnumdepth}{3}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+
+% Định dạng tiêu đề chương
+\titleformat{\chapter}[hang]
+    {\centering\normalfont\fontsize{18}{22}\bfseries}
+    {CHƯƠNG \thechapter:}
+    {12pt}
+    {\centering\MakeUppercase}
+
+% Định dạng mục lục
+\renewcommand{\contentsname}{\MakeUppercase{Mục lục}}
+\renewcommand{\listfigurename}{\MakeUppercase{Danh sách hình vẽ}}
+\renewcommand{\listtablename}{\MakeUppercase{Danh sách bảng}}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+
+% Thiết lập header và footer cho trang thường
+\lhead{\includegraphics[width=4cm]{../assets/images/bk_name_vi.png}} % Chèn logo vào góc trái của header
+
+\fancyhead[R]{\fontsize{11pt}{13pt}\selectfont Bài tập lớn môn Vật lý 1}
+\fancyfoot[R]{\fontsize{11pt}{13pt}\selectfont \thepage}
+\fancypagestyle{plain}{% Tùy chỉnh kiểu 'plain'
+  \fancyhf{} % Xóa header/footer mặc định
+  \fancyfoot[R]{\thepage} % Căn phải số trang ở footer
+  \renewcommand{\headrulewidth}{0pt} % Không có đường kẻ ngang ở header
+  \renewcommand{\footrulewidth}{0pt} % Không có đường kẻ ngang ở footer
+}
+
+
+\usepackage{enumitem}
+\titlespacing*{\chapter}{0pt}{12pt}{12pt}
+% Định dạng chương
+\titleformat{\chapter}[hang]{\centering\normalfont\fontsize{18}{22}\bfseries}{CHƯƠNG \thechapter:}{12pt}{\centering\MakeUppercase}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+\titleformat*{\section}{\fontsize{13pt}{0pt} \selectfont \bfseries \MakeUppercase}
+\titlespacing*{\subsection}{0pt}{12pt}{12pt}
+\titleformat*{\subsection}{\fontsize{13pt}{0pt} \selectfont \bfseries}
+\titlespacing*{\subsubsection}{0pt}{12pt}{12pt}
+\titleformat*{\subsubsection}{\fontsize{13pt}{0pt} \selectfont}
+
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{: }
+\setlength{\cftchapnumwidth}{7em}
+
+% Định dạng tiêu đề mục lục, danh sách bảng/hình
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\fontsize{18}{22}\bfseries\MakeUppercase}
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\fontsize{18}{22}\bfseries\MakeUppercase}
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\fontsize{18}{22}\bfseries\MakeUppercase}
+
+% Định dạng canh giữa tiêu đề
+\renewcommand{\cftaftertoctitle}{\hfill\vspace{10pt}}
+\renewcommand{\cftafterloftitle}{\hfill\vspace{10pt}}
+\renewcommand{\cftafterlottitle}{\hfill\vspace{10pt}}
+
+
+
+
+
+\begin{document}
+\begin{titlepage}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw [line width=3pt]
+        ($ (current page.north west) + (3cm,-2cm) $)
+        rectangle
+        ($ (current page.south east) + (-1.5cm,2cm) $);
+        \draw [line width=1pt]
+        ($ (current page.north west) + (2.9cm,-1.9cm) $)
+        rectangle
+        ($ (current page.south east) + (-1.4cm,1.9cm) $);
+    \end{tikzpicture}
+
+
+
+    \begin{center}
+        \textbf{\fontsize{16pt}{0} \selectfont  ĐẠI HỌC QUỐC GIA TP. HCM\\
+        TRƯỜNG ĐẠI HỌC BÁCH KHOA\\KHOA KHOA HỌC ỨNG DỤNG}
+        \vspace{-1cm}
+        
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\textwidth]{../assets/images/logobk.png}
+        \end{figure}
+        \vspace{-1cm}
+        \textcolor{black}{\textit{\textbf{\fontsize{18pt}{0} \selectfont BÁO CÁO BÀI TẬP LỚN MÔN VẬT LÝ 1\\ĐỀ TÀI 9
+        }}}
+        
+        \textbf{\fontsize{16pt}{0} \selectfont XÁC ĐỊNH TỪ TRƯỜNG CỦA MỘT DÒNG ĐIỆN TRÒN BẰNG ĐỊNH LUẬT BIOT-SAVART}
+
+        \fontsize{14pt}{0pt} \selectfont\textbf{Giảng viên hướng dẫn:} PGS.TS. Nguyễn Thị Thúy Hằng 
+        \vspace{2cm}
+
+        \vspace{1cm}
+        \textbf{\\Tháng 12/2024}
+    \end{center}
+\end{titlepage}
+
+\singlespacing % Đặt khoảng cách dòng đơn cho toàn bộ tài liệu
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+% Tắt đánh số trang
+\pagenumbering{roman}
+\fontsize{13}{15}\selectfont
+\tableofcontents
+\newpage    
+
+\listoffigures
+\newpage
+
+\listoftables
+
+\chapter*{Danh sách sinh viên}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{6cm}|l|}
+\hline
+\textbf{Số thứ tự}&\textbf{Họ và tên} & \textbf{Mã số sinh viên}\\\hline
+1&Nguyễn Trần Trung Kiên&2411759\\\hline
+2&Huỳnh Hoàng Anh&2410078\\\hline
+3&Trịnh Quốc An&2410046\\\hline
+4&Nguyễn Đức Anh&2410112\\\hline
+5&Phạm Quốc Huy&2411261\\\hline
+\end{tabular}
+\caption{Danh sách sinh viên thực hiện bài tập lớn}
+\end{table}
+
+\sloppy
+
+% Nội dung hiện tại của bạn
+\chapter*{Lời nói đầu}
+Ngày nay, các bộ môn khoa học tự nhiên đã và đang là một phần quan trọng và là nền tảng của những phát minh hiện đại trong xã hội ngày nay. Trong đó, Vật lý dường như là nền tảng vững chắc, song hành cùng với Toán học trong các công trình nghiên cứu của mỗi con người. Biết được tầm quan trọng đó, báo cáo này sẽ nghiên cứu về định luật Biot-Savart được dùng để xác định từ trường của một dòng điện tròn trong không gian.
+
+Trong quá trình thực hiện, nhóm sinh viên tiến hành nhắc lại các lý thuyết, tiến hành phân tích giải thuật mô phỏng trên Matlab, sau đó tiến hành kiểm tra tính đúng đắn của chương trình, từ đó rút ra các kết luận.
+
+Tuy đã cố gắng hoàn thành báo cáo nhưng nhóm sinh viên không thể
+tránh khỏi các sai sót đáng tiếc và rất mong nhận được góp ý từ các quý thầy cô để cải thiện hơn trong tương lai.
+
+\textit{Nhóm sinh viên.}
+
+% Bật lại đánh số trang và đặt số trang bắt đầu từ 1
+\clearpage
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\chapter{TÓM TẮT BÁO CÁO}
+\section{Yêu cầu đề bài}
+Từ trường của một phân bố dòng điện $(C)$ bất kì có thể được xác định bằng định luật Biot-Savart theo biểu thức sau:
+\[ \Vec{B}=\frac{\mu_0}{4\pi}\int\limits_{(C)}\frac{Id\Vec{l}\times\Vec{r}}{r^3} \]
+
+Bài tập này yêu cầu sinh viên sử dụng Matlab hoặc Python để tính toán từ trường của một dòng điện tròn sử dụng biểu thức trên với cách thức chia vòng tròn thành những đoạn dòng điện thẳng nhỏ và cộng giá trị từ trường do từng đoạn trên tạo nên tại một vị trí nào đó. Sau đó, sử dụng các giá trị từ trường đã tính để vẽ biểu diễn đường sức của từ trường chung.
+\section{Điều kiện thực hiện báo cáo}
+\begin{itemize}
+    \item Sinh viên cần có kiến thức về lập trình cơ bản trong Matlab hoặc Python.
+    \item Tìm hiểu các lệnh Matlab hoặc Python liên quan symbolic và đồ họa.
+\end{itemize}
+\section{Nhiệm vụ}
+Sinh viên cần xây dựng một chương trình Matlab (hoặc Python) để thực hiện các yêu cầu:
+\begin{itemize}
+    \item Nhập bán kính của dòng điện tròn.
+    \item Chia vòng tròn thành những đoạn dòng điện thẳng nhỏ và cộng giá trị từ trường do từng đoạn trên tạo nên tại một vị trí nào đó.
+    \item Vẽ đồ thị biểu diễn đường sức của từ trường (vẽ mũi tên đường sức).
+\end{itemize}
+\chapter{CƠ SỞ LÝ THUYẾT}
+\section{Sơ lược về từ trường}
+\subsection{Từ trường}
+Từ trường được hiểu là một môi trường đặc biệt sinh ra xung quanh các hạt điện tích chuyển động, các dòng điện, sự biến thiên điện trường, hoặc có nguồn gốc từ các nam châm. Từ trường có một đặc trưng cơ bản là nó sẽ tác dụng lực từ lên một nguồn phát ra từ trường khác đặt bên trong nó, như nam châm, hạt mang điện chuyển động, hay một dòng điện khác \cite{Wikipedians_2024}.
+\subsection{Đường sức từ}
+Đường sức từ là những đường vẽ trong không gian có từ trường sao cho tiếp tuyến tại mỗi điểm có hướng trùng với hướng của từ trường tại điểm đó.
+\insertimage{megnetic-field_ver_1}{0.7}{Từ trường quanh một nam châm \cite{Admin_2022b}}
+Một số tính chất của đường sức từ 
+ \cite{khoia.vn_2021}:
+\begin{itemize}
+    \item Qua mỗi điểm trong không gian chỉ vẽ được một đường sức từ.
+    \item Các đường sức từ là những đường cong khép kín hoặc vô hạn ở hai đầu.
+    \item Chiều của các đường sức từ tuân theo những quy tắc xác định (quy tắc nắm tay phải, quy tắc vào Nam ra Bắc).
+    \item Người ta quy ước vẽ các đường sức từ sao cho chỗ nào từ trường mạnh thì các đường sức từ mau và chỗ nào yếu thì các đường sức từ thưa.
+\end{itemize}
+
+
+\subsection{Từ trường của một dòng điện tròn}
+Các tính chất của từ trường được tạo ra bởi một dòng điện tròn \cite{Loigiaihay.com_2022}:
+\begin{itemize}
+    \item Các đường sức từ của dòng điện tròn đều có chiều đi vào một mặt và đi ra mặt kia của dòng điện tròn ấy.
+    \item Đường sức từ ở tâm dòng điện là một đường thẳng vuông góc với mặt dòng điện tròn.
+    \item Các đường sức từ của dòng điện tròn có chiều đi vào mặt Nam và đi ra từ mặt Bắc của dòng điện tròn ấy.
+\end{itemize}
+
+Người ta quy ước mặt Nam của dòng điện tròn là mặt khi nhìn vào ta thấy dòng điện chạy theo chiều kim đồng hồ, còn mặt Bắc thì ngược lại.
+\insertimage{magfield_circular_loop}{0.5}{Từ trường xuyên qua một dòng điện tròn \cite{Libretexts_2024a}}
+
+\section{Định luật Biot-Savart}
+\subsection{Phát biểu}
+Định luật Biot-Savart là một trong những định luật cơ bản của điện từ học, được phát biểu bởi Jean-Baptiste Biot và Félix Savart vào năm 1820. Định luật này mô tả cách tính toán từ trường do dòng điện gây ra tại một điểm trong không gian và được mô tả bằng một biểu thức toán học sau:
+\[ \Vec{B}=\frac{\mu_0}{4\pi}\int\limits_{(C)}\frac{Id\Vec{l}\times\Vec{r}}{r^3} \]
+Ta cũng có thể phát biểu định luật dưới dạng vi phân của từ trường:
+\[d\vec{B} = \frac{\mu_0}{4\pi}\frac{Id\Vec{l}\times\Vec{r}}{r^3}\]
+Trong đó:
+\begin{itemize}
+    \item \(\vec{B}\) là vector từ trường tại điểm cần tính (T).
+    \item \(d\vec{B}\) là vi phân vector từ trường tại điểm cần tính (T).
+    \item \(\mu_0\) là hằng số từ thẩm của chân không (\(\mu_0 \approx 4\pi \times 10^{-7} \, \text{T}\cdot\text{m}/\text{A}\)).
+    \item \(I\) là cường độ dòng điện (A).
+    \item \(d\vec{l}\) là vector vi phân độ dài (m).
+    \item \(\vec{r}\) là vector vị trí từ vector vi phân độ dài đến điểm cần tính từ trường (m).
+\end{itemize}
+\subsection{Ứng dụng}
+Định luật Biot-Savart được sử dụng rộng rãi trong việc tính toán từ trường của các cấu hình dòng điện phức tạp, chẳng hạn như:
+\begin{itemize}
+    \item \textbf{Dòng điện tròn}: Tính toán từ trường tại tâm của một vòng dây dẫn tròn.
+    \item \textbf{Dòng điện thẳng dài}: Tính toán từ trường tại một điểm cách xa một dây dẫn thẳng dài.
+    \item \textbf{Dòng điện trong các cuộn dây}: Tính toán từ trường bên trong và bên ngoài các cuộn dây dẫn.
+\end{itemize}
+\subsection{Ví dụ minh họa}
+Giả sử chúng ta có một vòng dây dẫn điện có dạng một đường tròn $(C)$ bán kính \(R\) và cường độ dòng điện \(I\). Ta đi khảo sát phương pháp tính từ trường tại một điểm nằm trên trục đối xứng của vòng dây, vuông góc mặt phẳng vòng dây, cách tâm vòng dây một đoạn $h$.
+\insertimage{mag-vector-circular-loop}{0.6}{Vòng dây dẫn cần khảo sát và vi phân của từ trường tại điểm cần khảo sát \cite{Libretexts_2024a}}
+
+Để tính từ trường tại một điểm nằm trên trục đối xứng vuông góc với mặt phẳng của vòng dây, cách tâm vòng dây một đoạn $h$, ta có thể sử dụng công thức Biot-Savart dạng vi phân:
+\[d\vec{B} = \frac{\mu_0}{4\pi}\frac{Id\Vec{l}\times\Vec{r}}{r^3}\]
+Tại mọi thời điểm, góc giữa $d\vec{l}$ và $\vec{r}$ luôn có giá trị là $\pi/2$ rad, nên:
+\[d\vec{l}\times \vec{r} = dl\cdot r \cdot \vec{n}\cdot \sin{\pi/2}\]
+với $\vec{n}$ là vector đơn vị cho phép nhân hữu hướng $d\vec{l}$ và $\vec{r}$, và ta cũng có:
+\[r = \sqrt{R^2+h^2}\]
+do đó ta có:
+\[d\vec{B}=\frac{\mu_0I}{4\pi(h^2+R^2)}dl\vec{n}\]
+Ta chiếu $d\vec{B}$ lên trục $Oy$ và phương của vector $\vec{a}=(d\vec{B}\times \vec{j})\times \vec{j}$ (với $\vec{j}$ là vector đơn vị của trục $Oy$) thu được lần lượt là các vector $d\vec{B_t}$ và $d\vec{B_n}$ với giá trị của vector $d\vec{B_t}$ là:
+\[ d\vec{B_t} = |d\vec{B}|\cdot \cos{\theta}\cdot \vec{j}\]
+với
+\[\cos{\theta} = \frac{R}{r} = \frac{R}{\sqrt{R^2+h^2}}\]
+Do đó:
+\[ d\vec{B_t} = |d\vec{B}|\cdot \frac{R}{\sqrt{R^2+h^2}}\cdot \vec{j}\]
+
+Mặt khác, nếu ta khảo sát một vector vi phân độ dài $d\vec{l'}$ đối xứng với $d\vec{l}$ qua tâm $O$ của đường tròn $(C)$, ta cũng có $d\vec{B'_t}$ = $d\vec{B_t}$ (tham khảo hình \ref{fig:mag-vector-circular-loop}) và $d\vec{B'_n}$ = $-d\vec{B_n}$. Do đó ta có thể kết luận thành phần vuông góc trục $Oy$ của các vector $d\vec{B}$ triệt tiêu lẫn nhau, do đó:
+\[\vec{B} = \int\limits_{(C)}d\vec{B} = \int\limits_{(C)}d\vec{B_t} =\frac{\mu_0I\vec{j}}{4\pi(R^2+h^2)}\frac{R}{\sqrt{R^2+h^2}}\int\limits_{(C)}dl \]
+Dễ dàng tính được tích phân xác định của $dl$ trên đường tròn $(C)$ chính bằng chu vi của đường tròn, hay
+\[\int\limits_{(C)}dl = 2\pi R\]
+Do đó ta có:
+\[\vec{B} = \frac{\mu_0IR^2\cdot \vec{j}}{2(R^2+h^2)^{\frac{3}{2}}}\]
+Nếu điểm khảo sát nằm tại tâm đường tròn, nghĩa là $h=0$, ta có từ trường tại tâm đường tròn:
+\[\vec{B} = \dfrac{\mu_0I\vec{j}}{2R}\]
+Nếu điểm khảo sát nằm ở rất xa tâm đường tròn, tức $h$ rất lớn so với $R$, hay $h>>R$, ta có:
+\[\vec{B} = \dfrac{\mu_0IR^2\vec{j}}{2h^3}\]
+\subsection{Kết luận}
+Định luật Biot-Savart là một công cụ mạnh mẽ trong việc tính toán từ trường do dòng điện gây ra. Nó giúp chúng ta hiểu rõ hơn về mối quan hệ giữa dòng điện và từ trường, và có nhiều ứng dụng trong các lĩnh vực kỹ thuật và khoa học.
+\section{Định lý Gauss trong từ trường}
+\subsection{Phát biểu}
+Định lý Gauss trong từ trường là một trong những định lý cơ bản của điện từ học, nằm trong hệ thống các phương trình Maxwell. Định lý này mô tả mối quan hệ giữa từ trường và các bề mặt kín, cụ thể là tổng thông lượng của từ trường qua một bề mặt kín luôn bằng 0. Các đường sức từ luôn khép kín.
+
+Định lý Gauss được phát biểu rằng tổng thông lượng của một vector cảm ứng từ $\Vec{B}$ qua một mặt kín bằng $0$ và được biểu diễn bởi phương trình toán học:
+\[
+\oint\limits_{(S)}\Vec{B} \cdot d\Vec{S} = 0, \quad \text{trong đó}
+\begin{cases}
+    \Vec{B} & \text{Vector cảm ứng từ (Tesla)}, \\
+    d\Vec{S} & \text{Vector diện tích vi phân ($m^2$)}.
+\end{cases}
+\]
+Ta còn có thể biểu diễn phát biểu của định lý Gauss đưới dạng vi phân:
+\[ \nabla\Vec{B}=0 \]
+trong đó $\nabla$ là toán tử $div$. Điều này có nghĩa độ phân kì của vector $\Vec{B}$ tại mọi điểm trong không gian đều bằng $0$. Nói cách khác, từ trường không có một "điểm phát sinh", và không tồn tại đơn cực từ. Trong hệ tọa độ Descartes, độ phân kì của vector cảm ứng từ $\Vec{B}$ được biểu diễn như sau:
+\[ \nabla\Vec{B}=\frac{\partial B_x}{\partial x}+\frac{\partial B_y}{\partial y}+\frac{\partial B_z}{\partial z} \]
+\subsection{Ý nghĩa và ứng dụng của định lý Gauss trong từ trường. Kết luận về định lý Gauss trong từ trường}
+
+Định lý Gauss cho phép chúng ta dễ dàng tính toán từ trường tạo bởi các hệ từ trường đối xứng như nam châm thẳng, cuộn dây dài vô hạn, và mặt phẳng vô hạn tích điện. Định lý này cũng giúp hiểu sâu hơn về bản chất của từ trường và cách nó lan truyền trong không gian.
+
+Định lý Gauss được sử dụng trong các bài toán về từ trường của các vật thể đối xứng (cầu, trụ, mặt phẳng). Định lý này giúp chúng ta đơn giản hóa việc tính toán trong các hệ thống phức tạp nhờ vào tính chất đối xứng. Định lý Gauss cũng được sử dụng trong các lĩnh vực như vật lý hạt, kỹ thuật điện và điện tử.
+
+Ta lấy ví dụ về các đường sức từ kín xung quanh nam châm ở hình \ref{fig:megnetic-field_ver_1}. Các đường sức từ đi ra từ cực Bắc và quay trở lại cực Nam, tạo thành các vòng khép kín. Điều này minh họa rằng tổng thông lượng từ qua một bề mặt kín bao quanh thanh nam châm là bằng $0$.
+
+Tương tự, ta xét từ trường được tạo nên bởi dòng điện trong một cuộn dây (solenoid). Các đường sức từ tạo thành các vòng khép kín qua và xung quanh cuộn dây. Điều này cũng minh họa rằng tổng thông lượng từ qua một bề mặt kín bao quanh cuộn dây là bằng $0$.
+\insertimage{solenoid-magnetic-field}{0.7}{Từ trường được sinh ra bởi dòng điện trong một cuộn dây \cite{Mini-Physics-2024}}
+
+Định lý Gauss trong từ trường là một công cụ mạnh mẽ và hữu ích trong việc giải các bài toán liên quan đến từ trường. Việc hiểu và áp dụng đúng đắn định lý này giúp chúng ta giải quyết nhiều vấn đề phức tạp trong điện từ học một cách hiệu quả hơn.
+
+\chapter{CHƯƠNG TRÌNH MATLAB}
+\section{Giới thiệu về Matlab}
+
+\subsection{Matlab là gì?}
+Matlab (Matrix Laboratory) là một môi trường tính toán số và ngôn ngữ lập trình được sử dụng rộng rãi trong các lĩnh vực kỹ thuật, khoa học và kinh tế. Matlab nổi bật nhờ vào khả năng xử lý các phép toán ma trận, vẽ đồ thị, triển khai các thuật toán, và phát triển các ứng dụng.
+Matlab được phát triển bởi MathWorks và thường được sử dụng cho:
+\begin{itemize}
+    \item Phân tích và xử lí dữ liệu.
+    \item Tính toán và mô phỏng.
+    \item Lập trình và phát triển ứng dụng.
+    \item Mô hình hóa các hệ thống động lực học.
+\end{itemize}
+\subsection{Các lệnh cơ bản trong Matlab}
+\begin{longtable}{|p{0.2\textwidth}|p{0.7\textwidth}|}
+\hline
+\textbf{Lệnh Matlab} & \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Lệnh Matlab} & \textbf{Chức năng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\(\text{\mintinline{matlab}{clc}}\) & Xóa màn hình Command Window, giúp dễ theo dõi kết quả mới \\
+\hline
+\(\text{\mintinline{matlab}{close all}}\) & Đóng tất cả các cửa sổ đồ họa đang mở \\
+\hline
+\(\text{\mintinline{matlab}{clear all}}\) & Xóa tất cả biến khỏi Workspace để giải phóng bộ nhớ \\
+\hline
+\(\text{\mintinline{matlab}{input()}}\) & Lấy dữ liệu đầu vào từ người dùng qua Command Window \\
+\hline
+\(\text{\mintinline{matlab}{linspace()}}\) & Tạo một dãy số đều nhau giữa hai giá trị, thường dùng để tạo lưới tọa độ hoặc dữ liệu mẫu \\
+\hline
+\(\text{\mintinline{matlab}{zeros()}}\) & Tạo một mảng hoặc ma trận chứa toàn các giá trị bằng 0 \\
+\hline
+\(\text{\mintinline{matlab}{for  end}}\) & Vòng lặp `for` dùng để lặp qua một đoạn mã nhất định số lần cụ thể \\
+\hline
+\(\text{\mintinline{matlab}{disp()}}\) & Hiển thị thông báo hoặc kết quả lên Command Window \\
+\hline
+\(\text{\mintinline{matlab}{sqrt()}}\) & Tính căn bậc hai của các phần tử trong một mảng hoặc số \\
+\hline
+\(\text{\mintinline{matlab}{sum()}}\) & Tính tổng các phần tử trong một mảng \\
+\hline
+\(\text{\mintinline{matlab}{figure()}}\) & Tạo một cửa sổ đồ họa mới để vẽ biểu đồ hoặc đồ thị \\
+\hline
+\(\text{\mintinline{matlab}{quiver3()}}\) & Vẽ mũi tên 3D đại diện cho vector tại các điểm trong không gian \\
+\hline
+\(\text{\mintinline{matlab}{line()}}\) & Vẽ một đường thẳng trong không gian 2D hoặc 3D \\
+\hline
+\(\text{\mintinline{matlab}{axis()}}\) & Đặt giới hạn của trục tọa độ cho biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{xlabel()}}\) & Đặt nhãn cho trục $x$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{ylabel()}}\) & Đặt nhãn cho trục $y$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{zlabel()}}\) & Đặt nhãn cho trục $z$ của biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{title()}}\) & Đặt tiêu đề cho biểu đồ \\
+\hline
+\(\text{\mintinline{matlab}{hold on}}\) & Giữ lại nội dung hiện tại trên đồ thị để có thể vẽ thêm các phần tử khác lên cùng đồ thị \\
+\hline
+\(\text{\mintinline{matlab}{plot()}}\) & Vẽ đồ thị 2D đơn giản \\
+\hline
+\(\text{\mintinline{matlab}{set()}}\) & Đặt các thuộc tính của đối tượng đồ họa, ví dụ như màu sắc hoặc kích thước \\
+\hline
+\caption{Các lệnh Matlab cần dùng}
+\end{longtable}
+
+\subsection{Kết luận về Matlab}
+Matlab là một công cụ mạnh mẽ hỗ trợ hiệu quả cho việc phân tích dữ liệu và mô phỏng các mô hình phức tạp. Các câu lệnh trên chỉ là một phần nhỏ trong vô số các chức năng mà Matlab cung cấp.
+
+\section{Xây dựng đoạn code Matlab}
+\subsection{Lưu đồ thuật toán Matlab}
+\insertimage{flowchart}{1}{Lưu đồ thuật toán Matlab}
+\newpage
+\subsection{Chương trình Matlab}
+\noindent
+\begin{minted}[fontsize=\small, bgcolor=gray!10, linenos, breaklines, breakanywhere]{matlab}
+clc;
+close all;
+clear all;
+
+% Nhập bán kính r và cường độ dòng điện
+r = input('Nhập bán kính vòng dây (m): '); 
+I = input('Nhập cường độ dòng điện (A): ');
+N = 100; % Số điểm trên vòng dây
+
+mu0 = 4 * pi * 1e-7;  % Hằng số từ trường trong chân không
+
+% Tạo tọa độ vòng dây tròn nằm trên mặt phẳng xy
+theta = linspace(0, 2*pi, N);
+Xw = r * cos(theta);  % Tọa độ x của vòng dây
+Yw = r * sin(theta);  % Tọa độ y của vòng dây
+Zw = zeros(size(Xw)); % Tọa độ z của vòng dây (vòng dây nằm trên mặt phẳng xy)
+
+% Tạo lưới tọa độ cho các điểm trong không gian xung quanh vòng dây
+[x, y, z] = meshgrid(linspace(-2*r, 2*r, 20), linspace(-2*r, 2*r, 20), linspace(-2*r, 2*r, 20));
+
+% Khởi tạo các thành phần từ trường Bx, By, Bz
+Bx = zeros(size(x));
+By = zeros(size(y));
+Bz = zeros(size(z));
+
+% Tính từ trường tại từng điểm theo định lý Biot-Savart
+for i = 1:N-1
+    % Xác định phần tử dòng điện dl và vị trí trung điểm của đoạn dl
+    dlx = Xw(i+1) - Xw(i);
+    dly = Yw(i+1) - Yw(i);
+    dlz = Zw(i+1) - Zw(i);
+    midX = (Xw(i+1) + Xw(i)) / 2;
+    midY = (Yw(i+1) + Yw(i)) / 2;
+    midZ = (Zw(i+1) + Zw(i)) / 2;
+    
+    % Tính vector khoảng cách R từ trung điểm dl đến các điểm trong không gian
+    Rx = x - midX;
+    Ry = y - midY;
+    Rz = z - midZ;
+    R = sqrt(Rx.^2 + Ry.^2 + Rz.^2);
+    
+    % Tránh chia cho 0 (các điểm quá gần vòng dây)
+    R(R == 0) = 1e-12;
+    
+    % Tích chéo giữa dl và R
+    dBx = (I * mu0 / (4 * pi)) * (dly .* Rz - dlz .* Ry) ./ (R.^3);
+    dBy = (I * mu0 / (4 * pi)) * (dlz .* Rx - dlx .* Rz) ./ (R.^3);
+    dBz = (I * mu0 / (4 * pi)) * (dlx .* Ry - dly .* Rx) ./ (R.^3);
+    
+    % Cộng dồn từ trường từ từng phần tử dl
+    Bx = Bx + dBx;
+    By = By + dBy;
+    Bz = Bz + dBz;
+end
+
+% Vẽ đồ thị 3D toàn cảnh vòng dây và từ trường
+figure(1);
+plot3(Xw, Yw, Zw, 'r', 'LineWidth', 2);
+hold on;
+quiver3(x, y, z, Bx, By, Bz, 1, 'Color', [0.5, 0.5, 0.5]); % Vector màu xám nhạt
+axis equal;
+xlabel('Trục x');
+ylabel('Trục y');
+zlabel('Trục z');
+title('Từ trường B của vòng dây theo định lý Biot-Savart');
+set(gcf, 'color', 'white');
+
+% Chỉnh sửa góc nhìn để dễ quan sát
+view(30, 30);
+
+% Vẽ mặt phẳng xy
+figure(2);
+idz = ceil(size(z, 3) / 2); % Chỉ số ở giữa cho z = 0
+quiver(x(:, :, idz), y(:, :, idz), Bx(:, :, idz), By(:, :, idz), 1, 'Color', [0.5, 0.5, 0.5]); % Vector màu xám nhạt
+hold on;
+plot(Xw, Yw, 'r', 'LineWidth', 1.5); % Vòng dây màu đỏ
+axis equal;
+xlabel('Trục x');
+ylabel('Trục y');
+title('Từ trường B trong mặt phẳng xy');
+set(gcf, 'color', 'white');
+\end{minted}
+\subsection{Giải thích thuật toán}
+\subsubsection{Khởi tạo và nhập dữ liệu}
+\begin{itemize}
+    \item $\text{\mintinline{matlab}{r}}$ (đơn vị: m) và $\text{\mintinline{matlab}{I}}$ (đơn vị: A) lần lượt là bán kính vòng dây và cường độ dòng điện đi qua vòng dây.
+    \item $\text{\mintinline{matlab}{N}}$ (đơn vị: đoạn) là số đoạn dây được chia nhỏ để áp dụng định luật Biot-Savart.
+    \item $\text{\mintinline{matlab}{mu0}}$ là hằng số từ thẩm trong chân không ($\mu_0=1.26\times10^{-6}$).
+\end{itemize}
+\subsubsection{Thiết lập lưới tọa độ}
+\begin{itemize}
+    \item Kích thước lưới tọa độ được thiết lập là \(\text{\mintinline{matlab}{11 x 11 x 11}}\) với \(\text{\mintinline{matlab}{Nx = 11}}\) là kích thước trục hoành (trục $Ox$), \(\text{\mintinline{matlab}{Ny = 11}}\) là kích thước trục tung (trục $Oy$), \(\text{\mintinline{matlab}{Nz = 11}}\) là kích thước trục cao (trục $Oz$).
+    \item Thiết lập tọa độ cho tâm vòng dây có dạng $(x_w, y_w, z_w)$ lần lượt là các tham số \(\text{\mintinline{matlab}{Xw}}\), \(\text{\mintinline{matlab}{Yw}}\), \(\text{\mintinline{matlab}{Zw}}\).
+    \item Thiết lập lưới điểm \(\text{\mintinline{matlab}{X}}\), \(\text{\mintinline{matlab}{Y}}\), \(\text{\mintinline{matlab}{Z}}\) trong không gian để tính toán từ trường tại mỗi điểm.
+\end{itemize}
+\subsubsection{Tính toán từ trường theo định luật Biot-Savart}
+Đối với mỗi điểm có tọa độ $(a,b,c)$ trong lưới tọa độ 3 chiều, ta thực hiện:
+\begin{itemize}
+    \item Vị trí các điểm trong lưới: Tạo tọa độ trung điểm của các đoạn nhỏ của vòng dây.
+    \item Độ dời vi phân: \(\text{\mintinline{matlab}{dlx}}\), \(\text{\mintinline{matlab}{dly}}\), \(\text{\mintinline{matlab}{dlz}}\) là độ dời nhỏ giữa các đoạn nhỏ trên vòng dây.
+    \item Tính tích chéo: Tính thành phần tích chéo của $d\Vec{l}$ và $\Vec{R}$ để tính từ trường tại mỗi điểm.
+    \item Khoảng cách $R$: Tính khoảng cách từ các đoạn nhỏ của vòng dây đến điểm cần tính.
+    \item Các thành phần từ trường: Sử dụng công thức theo định luật Biot-Savart để tính các thành phần từ trường $\text{\mintinline{matlab}{Bx}}$, $\text{\mintinline{matlab}{By}}$, $\text{\mintinline{matlab}{Bz}}$ tại mỗi điểm.
+\end{itemize}
+\subsubsection{Tổng hợp từ trường}
+Tính tổng các thành phần từ trường tại mỗi điểm bằng cách cộng tất cả các giá trị $\text{\mintinline{matlab}{Bx}}$, $\text{\mintinline{matlab}{By}}$, $\text{\mintinline{matlab}{Bz}}$ lại để nhận được từ trường tổng hợp $\text{\mintinline{matlab}{BX}}$, $\text{\mintinline{matlab}{BY}}$, $\text{\mintinline{matlab}{BZ}}$.
+
+\subsection{Chạy chương trình Matlab}
+Ta tiến hành truyền truy vấn cho chương trình:
+\begin{minted}[fontsize=\small, bgcolor=gray!10, linenos]{text}
+Nhập bán kính vòng dây (m): 1
+Nhập cường độ dòng điện (A): 10
+\end{minted}
+
+Chương trình sẽ vẽ ra hai đồ thị, một đồ thị thể hiện từ trường trong không gian do vòng dây sinh ra, một đồ thị thể hiện từ trường trong mặt phảng $Oxy$.
+\insertimage{graph_3D}{0.7}{Từ trường của vòng dây trong không gian $Oxyz$}
+\insertimage{graph_2D}{0.7}{Từ trường của vòng dây trong mặt phẳng $Oxy$}
+
+
+
+\chapter{Kết luận}
+Nhóm 9 chúng em rất vinh dự khi hoàn thành đề tài “XÁC ĐỊNH TỪ TRƯỜNG CỦA MỘT DÒNG ĐIỆN TRÒN BẰNG ĐỊNH LUẬT BIOT-SAVART” mà thầy/ cô đã giao. Đây là một cơ hội quý báu giúp chúng em  phát triển khả năng làm việc nhóm và kỹ năng giải quyết vấn đề.
+
+Kết quả thu được từ đồ thị đã phản ánh rõ ràng kết quả nghiệm thu được từ lí thuyết đã học, đúng với những gì đã tính toán và dự đoán. Những thành tựu này là minh chứng cho sự nỗ lực của cả nhóm, đồng thời cho thấy sự đúng đắn, chặt chẽ của các kiến thức lý thuyết mà thầy/ cô đã truyền đạt.
+
+Chúng em cũng nhận thấy rằng, trong quá trình làm việc, mặc dù đã cố gắng hết sức nhưng không thể tránh khỏi những sai sót do hạn chế về kinh nghiệm thực hành cũng như lần đầu làm việc nhóm. Rất mong thầy/ cô lượng thứ và góp ý để chúng em rút kinh nghiệm, hoàn thiện hơn trong tương lai.
+
+Nhóm 9 chúng em xin gửi lời cảm ơn chân thành đến thầy/cô vì đã luôn nhiệt tình giảng dạy, định hướng, và tạo điều kiện để chúng em hoàn thành bài tập lớn này. Đây không chỉ là một bài học chuyên môn, mà còn là một bài học về trách nhiệm, sự phối hợp, và niềm đam mê học tập trong lĩnh vực khoa học kỹ thuật.
+
+
+\chapter*{Lời cảm ơn}
+Chúng em xin chân thành gửi lời cảm ơn đến Trường Đại học Bách khoa - ĐHQG-HCM vì đã tạo cho chúng em môi trường để nghiên cứu và viết bài báo cáo này, từ đó có thể chuẩn bị tốt hơn cho các bài luận tốt nghiệp và nghiên cứu trong tương lai. Chúng em xin chân thành gửi lời cảm ơn đến giảng viên học phần Vật lý 1 - cô Nguyễn Thị Thúy Hằng vì đã trau dồi đủ kiến thức để nhóm sinh viên thực hiện báo cáo.
+
+\textit{Nhóm sinh viên.}
+\printbibliography[title={Tài liệu tham khảo}]
+\end{document}

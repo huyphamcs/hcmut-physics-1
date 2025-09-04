@@ -1,0 +1,357 @@
+\documentclass{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{../assets/styles/mystyle} % See mystyle.sty for packages and own commands
+\usepackage{fancyhdr}
+\usepackage[outputdir=../build]{minted}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{../assets/bibliography/main.bib}
+\newcommand{\insertimage}[3]{
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{../assets/images/#1}
+        \caption{\centering #3}
+        \label{fig:#1}
+    \end{figure}
+}
+
+\newcommand{\insertimagenocap}[2]{
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{../assets/images/#1}
+        \label{fig:#1}
+    \end{figure}
+}
+
+
+
+%------------------------------------------------------------
+%Title page
+\title[Báo cáo bài tập lớn môn Vật lý 1]{ĐỀ TÀI 9}
+\subtitle{XÁC ĐỊNH TỪ TRƯỜNG CỦA MỘT DÒNG ĐIỆN TRÒN \\BẰNG ĐỊNH LUẬT BIOT-SAVART}
+\titlegraphic{\includegraphics[height=0.8cm]{../assets/images/bk_name_vi.png}}
+\author{Nhóm 9 - Lớp L28}
+\institute[]{ĐẠI HỌC QUỐC GIA TP. HCM\\ TRƯỜNG ĐẠI HỌC BÁCH KHOA \\ KHOA KHOA HỌC ỨNG DỤNG}
+\date{Tháng \the\month, năm \the\year}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+\logo{\includegraphics[height=1cm]{../assets/images/logobk.png}}
+\begin{frame}{Mục lục}
+    \tableofcontents
+\end{frame}
+\section{Giới thiệu đề tài}
+\begin{frame}{Danh sách sinh viên \& Giảng viên hướng dẫn}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|l|p{5cm}|l|}
+    \hline
+    \textbf{Số thứ tự}&\textbf{Họ và tên} & \textbf{Mã số sinh viên}\\\hline
+    1&Nguyễn Trần Trung Kiên&2411759\\\hline
+    2&Huỳnh Hoàng Anh&2410078\\\hline
+    3&Trịnh Quốc An&2410046\\\hline
+    4&Nguyễn Đức Anh&2410112\\\hline
+    5&Phạm Quốc Huy&2411261\\\hline
+    \end{tabular}
+    \caption{Danh sách sinh viên thực hiện bài tập lớn}
+    \end{table}
+    \centering
+    \textbf{Giảng viên hướng dẫn:} PGS.TS. Nguyễn Thị Thúy Hằng
+\end{frame}
+
+
+
+
+\begin{frame}{Yêu cầu đề bài}
+Từ trường của một phân bố dòng điện $(C)$ bất kì có thể được xác định bằng định luật Biot-Savart theo biểu thức sau:
+
+    \begin{block}{Định luật Biot-Savart}
+    \[ \Vec{B}=\frac{\mu_0}{4\pi}\int\limits_{(C)}\frac{Id\Vec{l}\times\Vec{r}}{r^3} \]
+    \end{block}
+
+Trong bài báo cáo này, nhóm sinh viên nghiên cứu các lý thuyết xoay quanh chủ đề này, đồng thời sử dụng Matlab để mô phỏng từ trường quanh dòng điện $(C)$.
+\end{frame}
+\begin{frame}{Điều kiện thực hiện báo cáo}
+\begin{itemize}
+    \item Sinh viên có kiến thức về lập trình Matlab hoặc Python.
+    \item Tìm hiểu các lệnh Matlab hoặc Python liên quan symbolic và đồ họa.
+\end{itemize}
+Trong báo cáo này, nhóm sinh viên lựa chọn Matlab để nghiên cứu.
+\end{frame}
+\begin{frame}{Nhiệm vụ}
+Nhóm sinh viên cần xây dựng một chương trình Matlab để thực hiện các yêu cầu:
+\begin{itemize}
+    \item Nhập bán kính của dòng điện tròn.
+    \item Chia vòng tròn thành những đoạn dòng điện thẳng nhỏ và cộng giá trị từ trường do từng đoạn trên tạo nên tại một vị trí nào đó.
+    \item Vẽ đồ thị biểu diễn đường sức của từ trường (vẽ mũi tên đường sức).
+\end{itemize}
+\end{frame}
+\section{Cơ sở lý thuyết}
+\subsection{Sơ lược về từ trường}
+\begin{frame}{Từ trường}
+    \begin{block}{Định nghĩa}
+        Từ trường là môi trường xung quanh các hạt điện tích chuyển động hoặc nam châm.
+    \end{block}
+    Các ví dụ phổ biến của từ trường ta thường gặp:
+    \begin{itemize}
+        \item Điện tích chuyển động.
+        \item Dòng điện.
+        \item Nam châm.
+    \end{itemize}
+\end{frame}
+\subsection{Đường sức từ}
+\begin{frame}{Đường sức từ}
+    \begin{block}{Định nghĩa}
+        Đường sức từ là những đường được vẽ trong không gian có từ trường sao cho tiếp tuyến tại mỗi điểm có hướng trùng với hướng của từ trường tại điểm đó.
+    \end{block}
+    \insertimage{megnetic-field_ver_1}{0.3}{Từ trường được sinh ra bởi một nam châm \cite{Admin_2022b}}
+    \newpage
+\end{frame}
+\begin{frame}{Các tính chất của đường sức từ \cite{khoia.vn_2021}}
+\begin{itemize}
+    \item Các đường sức từ \textbf{không cắt nhau}.
+    \item Là các đường cong kín hoặc vô hạn ở hai đầu.
+    \item Chiều của đường sức từ tuân theo một số quy tắc.
+    \item Từ trường tại một điểm tỉ lệ với mật độ đường sức từ tại khu vực đó.
+\end{itemize}
+\end{frame}
+\begin{frame}{Từ trường của một dòng điện tròn \cite{Loigiaihay.com_2022}}
+    Từ trường được sinh ra bởi một dòng điện tròn có các tính chất:
+    \begin{itemize}
+        \item Các đường sức đi vào ở một mặt và đi ra ở mặt còn lại.
+        \item Đường sức từ đi qua tâm đường tròn cùng phương với trục đường tròn.
+        \item Các đường sức đi vào ở mặt Nam và đi ra ở mặt Bắc của dòng điện.
+    \end{itemize}
+    Người ta quy ước một mặt là mặt Nam khi ta thấy dòng điện chạy theo chiều kim đồng hồ khi nhìn vào mặt đó.
+\end{frame}
+\begin{frame}{Từ trường của một dòng điện tròn}
+    \insertimage{magfield_circular_loop}{0.3}{Từ trường tạo ra bởi một dòng điện tròn \cite{Magnetic-field-due-to-current-through-a-circular-loop}}
+\end{frame}
+\subsection{Định luật Biot-Savart}
+\begin{frame}{Phát biểu}
+    Từ trường trong không gian tạo nên bởi một đường cong kín $(C)$ có thể được tính toán bởi một phương trình toán học sau:
+    \begin{block}{Biểu thức định luật Biot-Savart}
+    \begin{equation}
+        \Vec{B}=\frac{\mu_0}{4\pi}\int\limits_{(C)}\frac{Id\Vec{l}\times\Vec{r}}{r^3}
+        \label{biot-savart}
+    \end{equation}
+    \end{block}
+    Ta còn có thể phát biểu định luật dưới dạng vi phân:
+    \begin{block}{Dạng vi phân}
+        \begin{equation}
+            d\vec{B} = \frac{\mu_0}{4\pi}\frac{Id\Vec{l}\times\Vec{r}}{r^3}
+            \label{biot-savart-d}
+        \end{equation}
+    \end{block}
+\end{frame}
+\begin{frame}{Phát biểu}
+    Trong đó:
+    \begin{itemize}
+        \item \(\vec{B}\) là vector từ trường tại điểm cần tính.
+        \item \(d\vec{B}\) là vi phân vector từ trường tại điểm cần tính.
+        \item \(\mu_0\) là hằng số từ thẩm của chân không (\(\mu_0 \approx 4\pi \times 10^{-7} \, \text{T}\cdot\text{m}/\text{A}\)).
+        \item \(I\) là cường độ dòng điện.
+        \item \(d\vec{l}\) là vector vi phân độ dài.
+        \item \(\vec{r}\) là vector vị trí từ vector vi phân độ dài đến điểm cần tính từ trường.
+    \end{itemize}
+\end{frame}
+\begin{frame}{Ứng dụng}
+    Định luật Biot-Savart có thể được dùng để tính toán từ trường của một số dòng điện có hình dạng như:
+    \begin{itemize}
+        \item Dòng điện tròn.
+        \item Dòng điện thẳng dài.
+        \item Dòng điện trong các cuộn dây.
+    \end{itemize}
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    Dưới đây, ta sẽ tính toán từ trường tại một điểm nằm trên trục của dòng điện tròn $(C)$, bán kính $R$, cách tâm của dòng điện một đoạn $h$.
+    \insertimage{mag-vector-circular-loop}{0.5}{Vòng dây dẫn cần khảo sát và vi phân của từ trường tại điểm cần khảo sát \cite{Libretexts_2024a}}
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Sử dụng biểu thức \ref{biot-savart-d}, ta có:
+    \[d\vec{B} = \frac{\mu_0}{4\pi}\frac{Id\Vec{l}\times\Vec{r}}{r^3}\]
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Vì $(d\vec{l}, \vec{r})=\pi/2$ với mọi vi phân dòng điện $d\vec{l}$, ta có:
+    \[d\vec{l}\times \vec{r} = dl\cdot r \cdot \vec{n}\cdot \sin{\pi/2}\]
+    Ta cũng có:
+    \[r = \sqrt{R^2+h^2}\]
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Do đó:
+    \[d\vec{B}=\frac{\mu_0I}{4\pi(h^2+R^2)}dl\vec{n}\]
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Chiếu $d\vec{B}$ lên trục $Oy$ có vector chỉ phương $\vec{j}$, thu được vector $d\vec{B_t}$ có giá trị:
+    \[ d\vec{B_t} = |d\vec{B}|\cdot \cos{\theta}\cdot \vec{j}\]
+    với
+    \[\cos{\theta} = \frac{R}{r} = \frac{R}{\sqrt{R^2+h^2}}\]
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Do đó ta có:
+    \[ d\vec{B_t} = |d\vec{B}|\cdot \frac{R}{\sqrt{R^2+h^2}}\cdot \vec{j}\]
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Mặt khác, nếu ta chiếu $d\vec{B}$ lên phương của vector $\vec{a} = (d\vec{B}\times \vec{j})\times\vec{j}$, ta thu được vector $d\vec{B_n}$. Nếu ta làm tương tự với vi phân dòng điện $d\vec{l'}$ đối xứng với $d\vec{l}$ qua $O$, ta thu được $d\vec{B'_n}$ sao cho $d\vec{B_n}+d\vec{B'_n}=\vec{0}$.
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    \begin{block}{Kết luận}
+        Các thành phần $d\vec{B}$ khi được chiếu lên phương của $\vec{a}$ triệt tiêu lẫn nhau, chỉ còn lại các thành phần $d\vec{B}$ khi được chiếu lên $Oy$. Do đó, việc lấy tích phân $d\vec{B}$ chính là việc lấy tích phân của $d\vec{B_t}$.
+    \end{block}
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Do đó:
+    \[\vec{B} = \int\limits_{(C)}d\vec{B} = \int\limits_{(C)}d\vec{B_t} =\frac{\mu_0I\vec{j}}{4\pi(R^2+h^2)}\frac{R}{\sqrt{R^2+h^2}}\int\limits_{(C)}dl \]
+\end{frame}
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Dễ dàng có được:
+    \[\int\limits_{(C)}dl = 2\pi R\]
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa}
+    \insertimagenocap{mag-vector-circular-loop}{0.5}
+    Do đó ta có:
+    \[\vec{B} = \frac{\mu_0IR^2\cdot \vec{j}}{2(R^2+h^2)^{\frac{3}{2}}}\]
+\end{frame}
+
+\begin{frame}{Ví dụ minh họa}
+    \begin{block}{Kết luận}
+        Xét dòng điện tròn $(C)$ tâm $O$, bán kính $R$. Từ trường tại điểm $P$ nằm trên trục của $(C)$, cách tâm $O$ một đoạn $h$ được xác định bởi công thức:
+        \begin{equation}
+            \vec{B} = \frac{\mu_0IR^2\vec{j}}{2(R^2+h^2)^{\frac{3}{2}}}
+        \end{equation}
+        Nếu $h=0$, ta có:
+        \begin{equation}
+            \vec{B} = \dfrac{\mu_0I\vec{j}}{2R}
+        \end{equation}
+        Nếu $h>>R$, ta có:
+        \begin{equation}
+            \vec{B} = \dfrac{\mu_0IR^2\vec{j}}{2h^3}
+        \end{equation}
+    \end{block}
+\end{frame}
+\subsection{Định lý Gauss}
+\begin{frame}{Phát biểu}
+    \begin{block}{Phát biểu định lý}
+    Tổng thông lượng từ trường qua một mặt kín có giá trị là $0$ và được biểu diễn bởi phương trình toán học:
+    \begin{equation}
+        \oint\limits_{(S)}\Vec{B} \cdot d\Vec{S} = 0, \quad 
+    \end{equation}
+    Trong đó:
+    \begin{itemize}
+        \item $\vec{B}$: Vector cảm ứng từ, hay từ trường ($T$).
+        \item $d\vec{S}$: Vector diện tích vi phân ($m^2$).
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+
+\begin{frame}{Phát biểu}
+    \begin{block}{Phát biểu định lý}
+    Định lý cũng có thể được phát biểu dưới dạng vi phân:
+    \begin{equation}
+        \nabla\Vec{B}=0 
+    \end{equation}
+    Trong đó $\nabla$ là toán tử $div$.
+    \end{block}
+    \begin{alertblock}{Ý nghĩa}
+        Không tồn tại đơn cực từ.
+    \end{alertblock}
+    Trong hệ tọa độ Descartes, độ phân kì của $\vec{B}$ được biểu diễn như sau:
+    \[\nabla\Vec{B}=\frac{\partial B_x}{\partial x}+\frac{\partial B_y}{\partial y}+\frac{\partial B_z}{\partial z}\]
+\end{frame}
+\begin{frame}{Ý nghĩa, ứng dụng, kết luận}
+    \begin{block}{Ý nghĩa}
+        Tính toán từ trường của các vật có hình dạng đối xứng (hình cầu, trụ, mặt phẳng).
+    \end{block}
+    \begin{block}{Ứng dụng}
+        Ứng dụng trong các lĩnh vực vật lý hạt, kỹ thuật điện, điện tử.
+    \end{block}
+    \begin{block}{Kết luận}
+        Định lý Gauss trong từ trường là một công cụ mạnh mẽ và hữu ích trong việc giải các bài toán liên quan đến từ trường.
+    \end{block}
+\end{frame}
+\begin{frame}{Ý nghĩa, ứng dụng, kết luận}
+    \insertimage{solenoid-magnetic-field}{0.8}{Từ trường sinh ra bởi một cuộn dây (solenoid)}
+\end{frame}
+\section{Chương trình Matlab}
+\begin{frame}{Matlab là gì?}
+    Matlab (Matrix Laboratory) là một môi trường tính toán số.
+    \begin{block}{Ứng dụng}
+    \begin{itemize}
+        \item Phân tích và xử lí số liệu.
+        \item Tính toán và mô phỏng.
+        \item Lập trình và phát triển ứng dụng.
+        \item Mô hình hóa các hệ thống động lực học.
+    \end{itemize}
+    \end{block}
+\end{frame}
+\begin{frame}{Các lệnh cơ bản trong Matlab}
+\vspace{-1cm}
+    \begin{columns}
+        \column{0.33\textwidth}
+        \begin{itemize}
+            \item $\text{\mintinline{matlab}{clc}}$
+            \item $\text{\mintinline{matlab}{close all}}$
+            \item $\text{\mintinline{matlab}{clear all}}$
+            \item $\text{\mintinline{matlab}{input()}}$
+            \item $\text{\mintinline{matlab}{linspace()}}$
+            \item $\text{\mintinline{matlab}{zeros()}}$
+            \item $\text{\mintinline{matlab}{for ... end}}$
+            
+        \end{itemize}
+
+        \column{0.33\textwidth}
+        \begin{itemize}
+            \item $\text{\mintinline{matlab}{disp()}}$
+            \item $\text{\mintinline{matlab}{sqrt()}}$
+            \item $\text{\mintinline{matlab}{sum()}}$
+            \item $\text{\mintinline{matlab}{figure()}}$
+            \item $\text{\mintinline{matlab}{quiver3()}}$
+            \item $\text{\mintinline{matlab}{line()}}$
+            \item $\text{\mintinline{matlab}{axis()}}$
+            
+        \end{itemize}
+
+        \column{0.33\textwidth}
+        \begin{itemize}
+            \item $\text{\mintinline{matlab}{xlabel()}}$
+            \item $\text{\mintinline{matlab}{ylabel()}}$
+            \item $\text{\mintinline{matlab}{zlabel()}}$
+            \item $\text{\mintinline{matlab}{title()}}$
+            \item $\text{\mintinline{matlab}{hold on}}$
+            \item $\text{\mintinline{matlab}{plot()}}$
+            \item $\text{\mintinline{matlab}{set()}}$
+            
+        \end{itemize}
+        \column{0.33\textwidth}
+    \end{columns}
+    \begin{block}{Kết luận về Matlab}
+        Matlab là một công cụ mạnh mẽ hỗ trợ hiệu quả cho việc phân tích dữ liệu và mô phỏng các mô hình phức tạp. Các câu lệnh trên chỉ là một phần nhỏ trong vô số các chức năng mà Matlab cung cấp.
+    \end{block}
+\end{frame}
+\begin{frame}{Thử nghiệm chương trình Matlab}
+\insertimage{graph_3D}{0.5}{Từ trường của vòng dây trong không gian}
+\end{frame}
+\begin{frame}{Thử nghiệm chương trình Matlab}
+    \insertimage{graph_2D}{0.5}{Từ trường của vòng dây trong mặt phẳng $Oxy$}
+\end{frame}
+
+% \begin{frame}{Tài liệu tham khảo}
+%     \printbibliography[title={Tài liệu tham khảo}]
+% \end{frame}
+\end{document}
